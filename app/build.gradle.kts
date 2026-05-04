@@ -43,6 +43,8 @@ android {
 }
 
 dependencies {
+    implementation("androidx.transition:transition-ktx:1.5.1")
+    implementation("androidx.compose.material:material-icons-extended")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

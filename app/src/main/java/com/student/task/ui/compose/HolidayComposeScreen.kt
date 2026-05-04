@@ -39,7 +39,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
-
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HolidayComposeScreen() {
@@ -127,12 +128,19 @@ fun HolidayComposeScreen() {
                 }
 
                 is ScreenState.Data -> {
-                    HolidayList(
-                        state = state,
-                        onCardClick = { viewModel.toggleCardState(it) },
-                        onFavoriteClick = { viewModel.toggleFavorite(it) },
-                        onLoadMore = { viewModel.loadNextPage() }
-                    )
+                    val pullState = rememberPullToRefreshState()
+                    PullToRefreshBox(
+                        isRefreshing = false,
+                        onRefresh = { viewModel.retry() },
+                        state = pullState
+                    ) {
+                        HolidayList(
+                            state = state,
+                            onCardClick = { viewModel.toggleCardState(it) },
+                            onFavoriteClick = { viewModel.toggleFavorite(it) },
+                            onLoadMore = { viewModel.loadNextPage() }
+                        )
+                    }
                 }
             }
         }

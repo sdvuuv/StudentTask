@@ -43,6 +43,9 @@ class HolidayXmlFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setupRecyclerView()
         observeState()
+        binding.swipeRefreshLayout.setOnRefreshListener {
+            viewModel.retry()
+        }
     }
 
     private fun setupRecyclerView() {
@@ -77,6 +80,7 @@ class HolidayXmlFragment : Fragment() {
     }
 
     private fun showLoading() {
+        binding.swipeRefreshLayout.isRefreshing = false
         binding.recyclerView.visibility = View.GONE
         binding.errorLayout.visibility = View.GONE
         binding.loadingLayout.visibility = View.VISIBLE
@@ -94,10 +98,10 @@ class HolidayXmlFragment : Fragment() {
     }
 
     private fun showData(state: ScreenState.Data) {
+        binding.swipeRefreshLayout.isRefreshing = false
         binding.loadingLayout.visibility = View.GONE
         binding.errorLayout.visibility = View.GONE
         binding.recyclerView.visibility = View.VISIBLE
-
         adapter.submitHolidays(state.holidays, state.isLoadingMore)
     }
 

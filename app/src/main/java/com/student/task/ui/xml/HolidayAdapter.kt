@@ -10,6 +10,8 @@ import com.student.task.databinding.ItemHolidayCardBinding
 import com.student.task.databinding.ItemLoadingMoreBinding
 import com.student.task.presentation.model.CardState
 import com.student.task.presentation.model.HolidayUiModel
+import androidx.transition.TransitionManager
+import androidx.core.graphics.toColorInt
 
 class HolidayAdapter(
     private val onCardClick: (Int) -> Unit,
@@ -75,24 +77,41 @@ class HolidayAdapter(
             binding.holidayDate.text = holiday.date
             binding.officialBadge.visibility = if (holiday.isOfficial) View.VISIBLE else View.GONE
 
-            binding.cardRoot.setOnClickListener {
-                onCardClick(holiday.id)
-            }
+            binding.cardRoot.setOnClickListener { onCardClick(holiday.id) }
+            binding.favoriteButton.setOnClickListener { onFavoriteClick(holiday.id) }
 
             when (uiModel.cardState) {
-                CardState.Default -> {
-                    bindDefault()
-                }
-                CardState.Expanded -> {
-                    bindDefault()
-                }
-                CardState.Favorite -> {
-                    bindDefault()
-                }
+                CardState.Default -> bindDefault()
+                CardState.Expanded -> bindExpanded(holiday.description)
+                CardState.Favorite -> bindFavorite()
             }
         }
 
-        private fun bindDefault() {}
+        private fun bindDefault() {
+            binding.cardRoot.setCardBackgroundColor(android.graphics.Color.WHITE)
+            binding.favoriteButton.text = "☆"
+            binding.favoriteButton.setTextColor("#999999".toColorInt())
+            binding.descriptionText.visibility = View.GONE
+            binding.divider.visibility = View.GONE
+        }
+
+        private fun bindFavorite() {
+            binding.cardRoot.setCardBackgroundColor("#FFF8E1".toColorInt())
+            binding.favoriteButton.text = "★"
+            binding.favoriteButton.setTextColor("#FFB300".toColorInt())
+            binding.descriptionText.visibility = View.GONE
+            binding.divider.visibility = View.GONE
+        }
+
+        private fun bindExpanded(description: String) {
+            binding.cardRoot.setCardBackgroundColor(android.graphics.Color.WHITE)
+            binding.favoriteButton.text = "☆"
+            binding.favoriteButton.setTextColor("#999999".toColorInt())
+            TransitionManager.beginDelayedTransition(binding.cardRoot)
+            binding.divider.visibility = View.VISIBLE
+            binding.descriptionText.visibility = View.VISIBLE
+            binding.descriptionText.text = description
+        }
 
     }
 
