@@ -33,7 +33,7 @@ fun HolidayCard(
     val isExpanded = uiModel.cardState == CardState.Expanded
 
     val cardColor by animateColorAsState(
-        targetValue = if (isFavorite) Color(0xFFFFF8E1) else MaterialTheme.colorScheme.surface,
+        targetValue = if (isFavorite) Color(0xFF1A237E) else MaterialTheme.colorScheme.surface,
         animationSpec = tween(300),
         label = "cardColor"
     )

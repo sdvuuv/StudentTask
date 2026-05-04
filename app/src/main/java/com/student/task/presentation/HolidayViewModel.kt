@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.student.task.domain.model.HolidayCategory
 
 @HiltViewModel
 class HolidayViewModel @Inject constructor(
@@ -19,6 +20,9 @@ class HolidayViewModel @Inject constructor(
 
     private val _screenState = MutableStateFlow<ScreenState>(ScreenState.Loading)
     val screenState: StateFlow<ScreenState> = _screenState.asStateFlow()
+    private val _selectedCategory = MutableStateFlow<HolidayCategory?>(null)
+    val selectedCategory: StateFlow<HolidayCategory?> = _selectedCategory.asStateFlow()
+
 
     private var currentPage = 0
     private var totalCount = 0
@@ -122,5 +126,19 @@ class HolidayViewModel @Inject constructor(
         allHolidays.clear()
         allHolidays.addAll(updatedList)
         _screenState.value = current.copy(holidays = updatedList)
+    }
+
+    fun filterByCategory(category: HolidayCategory?) {
+        _selectedCategory.value = category
+        val current = _screenState.value
+        if (current !is ScreenState.Data) return
+
+        val filtered = if (category == null) {
+            allHolidays.toList()
+        } else {
+            allHolidays.filter { it.holiday.category == category }
+        }
+
+        _screenState.value = current.copy(holidays = filtered)
     }
 }

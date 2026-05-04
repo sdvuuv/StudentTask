@@ -12,6 +12,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.student.task.databinding.FragmentHolidayXmlBinding
+import com.student.task.domain.model.HolidayCategory
 import com.student.task.presentation.HolidayViewModel
 import com.student.task.presentation.ScreenState
 import dagger.hilt.android.AndroidEntryPoint
@@ -46,7 +47,24 @@ class HolidayXmlFragment : Fragment() {
         binding.swipeRefreshLayout.setOnRefreshListener {
             viewModel.retry()
         }
+        setupCategoryChips()
     }
+    private fun setupCategoryChips() {
+        val categories = listOf(null) + HolidayCategory.entries
+
+        categories.forEach { category ->
+            val chip = com.google.android.material.chip.Chip(requireContext()).apply {
+                text = if (category == null) "Все" else "${category.emoji} ${category.displayName}"
+                isCheckable = true
+                isChecked = category == null
+                setOnCheckedChangeListener { _, isChecked ->
+                    if (isChecked) viewModel.filterByCategory(category)
+                }
+            }
+            binding.categoryChipGroup.addView(chip)
+        }
+    }
+
 
     private fun setupRecyclerView() {
         val layoutManager = LinearLayoutManager(requireContext())
@@ -101,10 +119,16 @@ class HolidayXmlFragment : Fragment() {
         binding.swipeRefreshLayout.isRefreshing = false
         binding.loadingLayout.visibility = View.GONE
         binding.errorLayout.visibility = View.GONE
-        binding.recyclerView.visibility = View.VISIBLE
-        adapter.submitHolidays(state.holidays, state.isLoadingMore)
-    }
 
+        if (state.holidays.isEmpty()) {
+            binding.recyclerView.visibility = View.GONE
+            binding.emptyLayout.visibility = View.VISIBLE
+        } else {
+            binding.emptyLayout.visibility = View.GONE
+            binding.recyclerView.visibility = View.VISIBLE
+            adapter.submitHolidays(state.holidays, state.isLoadingMore)
+        }
+    }
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

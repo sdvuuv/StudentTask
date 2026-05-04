@@ -41,12 +41,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.lazy.LazyRow
+import com.student.task.domain.model.HolidayCategory
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HolidayComposeScreen() {
     val viewModel: HolidayViewModel = hiltViewModel()
     val screenState by viewModel.screenState.collectAsState()
-
+    val selectedCategory by viewModel.selectedCategory.collectAsState()
     Scaffold(
         topBar = {
             TopAppBar(
@@ -128,18 +131,70 @@ fun HolidayComposeScreen() {
                 }
 
                 is ScreenState.Data -> {
-                    val pullState = rememberPullToRefreshState()
-                    PullToRefreshBox(
-                        isRefreshing = false,
-                        onRefresh = { viewModel.retry() },
-                        state = pullState
-                    ) {
-                        HolidayList(
-                            state = state,
-                            onCardClick = { viewModel.toggleCardState(it) },
-                            onFavoriteClick = { viewModel.toggleFavorite(it) },
-                            onLoadMore = { viewModel.loadNextPage() }
-                        )
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        // Чипсы фильтрации
+                        LazyRow(
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            item {
+                                FilterChip(
+                                    selected = selectedCategory == null,
+                                    onClick = { viewModel.filterByCategory(null) },
+                                    label = { Text("Все") }
+                                )
+                            }
+                            items(HolidayCategory.entries) { category ->
+                                FilterChip(
+                                    selected = selectedCategory == category,
+                                    onClick = { viewModel.filterByCategory(category) },
+                                    label = { Text(category.emoji + " " + category.displayName) }
+                                )
+                            }
+                        }
+
+                        if (state.holidays.isEmpty()) {
+                            // Задание 8: Empty state
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                                ) {
+                                    Text(
+                                        text = "🔍",
+                                        style = MaterialTheme.typography.displayMedium
+                                    )
+                                    Text(
+                                        text = "Праздники не найдены",
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Text(
+                                        text = "Попробуй выбрать другую категорию",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        } else {
+                            val pullState = rememberPullToRefreshState()
+                            PullToRefreshBox(
+                                isRefreshing = false,
+                                onRefresh = { viewModel.retry() },
+                                state = pullState
+                            ) {
+                                HolidayList(
+                                    state = state,
+                                    onCardClick = { viewModel.toggleCardState(it) },
+                                    onFavoriteClick = { viewModel.toggleFavorite(it) },
+                                    onLoadMore = { viewModel.loadNextPage() }
+                                )
+                            }
+                        }
                     }
                 }
             }

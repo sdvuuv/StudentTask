@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:fitsSystemWindows="true"
     tools:context=".ui.xml.HolidayXmlFragment">
@@ -24,6 +25,22 @@
         android:id="@+id/stateContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
+        <HorizontalScrollView
+            android:id="@+id/categoryScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="8dp">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/categoryChipGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleSelection="true" />
+
+        </HorizontalScrollView>
 
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:id="@+id/swipeRefreshLayout"
@@ -75,7 +92,7 @@
                 android:layout_width="64dp"
                 android:layout_height="64dp"
                 android:src="?android:attr/alertDialogIcon"
-                android:tint="#B71C1C" />
+                app:tint="#B71C1C" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -101,6 +118,38 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:text="Повторить" />
+
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/emptyLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔍"
+                android:textSize="64sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Праздники не найдены"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#212121" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Попробуйте выбрать другую категорию"
+                android:textSize="14sp"
+                android:textColor="#666666" />
 
         </LinearLayout>
 

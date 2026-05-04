@@ -90,7 +90,7 @@ class HolidayAdapter(
         private fun bindDefault() {
             binding.cardRoot.setCardBackgroundColor(android.graphics.Color.WHITE)
             binding.favoriteButton.text = "☆"
-            binding.favoriteButton.setTextColor("#999999".toColorInt())
+            binding.favoriteButton.setTextColor("#1A237E".toColorInt())
             binding.descriptionText.visibility = View.GONE
             binding.divider.visibility = View.GONE
         }
