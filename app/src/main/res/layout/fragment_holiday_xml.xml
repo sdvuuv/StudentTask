@@ -10,15 +10,15 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/purple_200"
+        android:background="#1A237E"
         android:paddingStart="16dp"
         android:paddingTop="48dp"
         android:paddingEnd="16dp"
         android:paddingBottom="16dp"
         android:text="Праздники России 2026"
-        android:textColor="@color/black"
+        android:textColor="@color/white"
         android:textSize="22sp"
-        android:textStyle="bold" />
+        android:textStyle="bold" /> <!-- android:textColor="@color/black" это что за извращение -->
 
     <FrameLayout
         android:id="@+id/stateContainer"
@@ -41,11 +41,19 @@
             android:orientation="vertical"
             android:visibility="gone">
 
+            <ProgressBar
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:indeterminate="true" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="// TODO: Loading State"
-                android:textSize="16sp" />
+                android:layout_marginTop="16dp"
+                android:text="Загружаем праздники..."
+                android:textSize="16sp"
+                android:textColor="@color/white" />
+
         </LinearLayout>
 
         <LinearLayout
@@ -54,14 +62,40 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:orientation="vertical"
+            android:padding="32dp"
             android:visibility="gone">
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:src="?android:attr/alertDialogIcon"
+                android:tint="#B71C1C" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Что-то пошло не так"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#1A237E" />
 
             <TextView
                 android:id="@+id/errorMessage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="// TODO: Error State"
-                android:textSize="16sp" />
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:textSize="14sp"
+                android:textColor="#5C6BC0" />
+
+            <Button
+                android:id="@+id/retryButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Повторить" />
+
         </LinearLayout>
 
     </FrameLayout>
