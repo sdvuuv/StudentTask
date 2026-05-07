@@ -3,7 +3,6 @@ package com.student.task.ui.compose
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -19,7 +18,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.student.task.domain.model.HolidayCategory
-import com.student.task.presentation.model.CardState
 import com.student.task.presentation.model.HolidayUiModel
 
 @Composable
@@ -29,8 +27,8 @@ fun HolidayCard(
     onFavoriteClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isFavorite = uiModel.cardState == CardState.Favorite
-    val isExpanded = uiModel.cardState == CardState.Expanded
+    val isFavorite = uiModel.isFavorite
+    val isExpanded = uiModel.isExpanded
 
     val cardColor by animateColorAsState(
         targetValue = if (isFavorite) Color(0xFF1A237E) else MaterialTheme.colorScheme.surface,
@@ -45,7 +43,8 @@ fun HolidayCard(
     )
 
     Card(
-        modifier = modifier.fillMaxWidth().clickable { onClick() },
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         colors = CardDefaults.cardColors(containerColor = cardColor)

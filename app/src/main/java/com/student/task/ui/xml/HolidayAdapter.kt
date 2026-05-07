@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.student.task.databinding.ItemHolidayCardBinding
 import com.student.task.databinding.ItemLoadingMoreBinding
-import com.student.task.presentation.model.CardState
 import com.student.task.presentation.model.HolidayUiModel
 import androidx.transition.TransitionManager
 import androidx.core.graphics.toColorInt
@@ -80,37 +79,25 @@ class HolidayAdapter(
             binding.cardRoot.setOnClickListener { onCardClick(holiday.id) }
             binding.favoriteButton.setOnClickListener { onFavoriteClick(holiday.id) }
 
-            when (uiModel.cardState) {
-                CardState.Default -> bindDefault()
-                CardState.Expanded -> bindExpanded(holiday.description)
-                CardState.Favorite -> bindFavorite()
+            if (uiModel.isFavorite) {
+                binding.cardRoot.setCardBackgroundColor("#FFF8E1".toColorInt())
+                binding.favoriteButton.text = "★"
+                binding.favoriteButton.setTextColor("#FFB300".toColorInt())
+            } else {
+                binding.cardRoot.setCardBackgroundColor(android.graphics.Color.WHITE)
+                binding.favoriteButton.text = "☆"
+                binding.favoriteButton.setTextColor("#1A237E".toColorInt())
             }
-        }
 
-        private fun bindDefault() {
-            binding.cardRoot.setCardBackgroundColor(android.graphics.Color.WHITE)
-            binding.favoriteButton.text = "☆"
-            binding.favoriteButton.setTextColor("#1A237E".toColorInt())
-            binding.descriptionText.visibility = View.GONE
-            binding.divider.visibility = View.GONE
-        }
-
-        private fun bindFavorite() {
-            binding.cardRoot.setCardBackgroundColor("#FFF8E1".toColorInt())
-            binding.favoriteButton.text = "★"
-            binding.favoriteButton.setTextColor("#FFB300".toColorInt())
-            binding.descriptionText.visibility = View.GONE
-            binding.divider.visibility = View.GONE
-        }
-
-        private fun bindExpanded(description: String) {
-            binding.cardRoot.setCardBackgroundColor(android.graphics.Color.WHITE)
-            binding.favoriteButton.text = "☆"
-            binding.favoriteButton.setTextColor("#999999".toColorInt())
-            TransitionManager.beginDelayedTransition(binding.cardRoot)
-            binding.divider.visibility = View.VISIBLE
-            binding.descriptionText.visibility = View.VISIBLE
-            binding.descriptionText.text = description
+            if (uiModel.isExpanded) {
+                TransitionManager.beginDelayedTransition(binding.cardRoot)
+                binding.divider.visibility = View.VISIBLE
+                binding.descriptionText.visibility = View.VISIBLE
+                binding.descriptionText.text = holiday.description
+            } else {
+                binding.divider.visibility = View.GONE
+                binding.descriptionText.visibility = View.GONE
+            }
         }
 
     }

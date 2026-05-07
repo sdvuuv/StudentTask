@@ -3,7 +3,6 @@ package com.student.task.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.student.task.domain.usecase.GetHolidaysPageUseCase
-import com.student.task.presentation.model.CardState
 import com.student.task.presentation.model.HolidayUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -93,12 +92,7 @@ class HolidayViewModel @Inject constructor(
 
         val updatedList = allHolidays.map { uiModel ->
             if (uiModel.holiday.id == holidayId) {
-                val newState = when (uiModel.cardState) {
-                    CardState.Default -> CardState.Expanded
-                    CardState.Expanded -> CardState.Default
-                    CardState.Favorite -> CardState.Favorite
-                }
-                uiModel.copy(cardState = newState)
+                uiModel.copy(isExpanded = !uiModel.isExpanded)
             } else {
                 uiModel
             }
@@ -114,11 +108,7 @@ class HolidayViewModel @Inject constructor(
 
         val updatedList = allHolidays.map { uiModel ->
             if (uiModel.holiday.id == holidayId) {
-                val newState = when (uiModel.cardState) {
-                    CardState.Favorite -> CardState.Default
-                    else -> CardState.Favorite
-                }
-                uiModel.copy(cardState = newState)
+                uiModel.copy(isFavorite = !uiModel.isFavorite)
             } else {
                 uiModel
             }
